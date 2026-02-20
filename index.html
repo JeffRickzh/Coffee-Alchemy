@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#19120F" />
+    <meta name="description" content="Deconstruct every drop of flavor. A visual and scientific experiment in coffee making." />
+    
+    <!-- PWA Settings -->
+    <link rel="manifest" href="./manifest.json" />
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Coffee Alchemy">
+    <link rel="apple-touch-icon" href="https://img.icons8.com/dusk/512/000000/coffee-bean.png">
+
+    <title>咖啡炼金术 (Coffee Alchemy)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Noto+Serif+SC:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Inter', "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Serif SC", sans-serif;
+        background-color: #19120F;
+        color: #F2F2F7;
+        overflow: hidden; /* Prevent scrolling for app-like feel */
+        user-select: none; /* Make it feel more like an app */
+      }
+      /* Custom scrollbar hiding */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      /* File protocol warning overlay */
+      #file-protocol-warning {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #19120F;
+        z-index: 9999;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 2rem;
+        color: #FDFBF7;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "recharts": "https://aistudiocdn.com/recharts@^3.5.1",
+    "framer-motion": "https://aistudiocdn.com/framer-motion@^12.23.24",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "uuid": "https://aistudiocdn.com/uuid@^13.0.0"
+  }
+}
+</script>
+</head>
+  <body>
+    <!-- Protocol Warning Overlay -->
+    <div id="file-protocol-warning">
+      <div style="max-width: 600px; border: 1px solid #3B2621; padding: 2rem; border-radius: 1rem; background: rgba(59, 38, 33, 0.2); backdrop-filter: blur(10px);">
+        <h1 style="font-size: 2rem; margin-bottom: 1rem; color: #D4A017; font-family: 'Noto Serif SC', serif;">⚠️ 无法直接运行 (Setup Required)</h1>
+        <p style="margin-bottom: 1.5rem; line-height: 1.8; opacity: 0.9;">
+            检测到您正在直接打开 HTML 文件 (<code>file://</code> 协议)。<br>
+            由于现代浏览器的安全策略 (CORS)，Web 应用无法在此模式下加载模块。
+        </p>
+        <div style="text-align: left; background: rgba(0,0,0,0.3); padding: 1.5rem; border-radius: 0.5rem; margin-bottom: 1.5rem;">
+            <strong style="color: #D4A017;">解决方法 (任选其一):</strong>
+            <ul style="margin-top: 0.5rem; list-style: decimal inside; gap: 0.5rem; display: flex; flex-direction: column;">
+                <li><strong>VS Code:</strong> 右键 index.html 选择 "Open with Live Server"。</li>
+                <li><strong>Python:</strong> 在文件夹运行 <code>python -m http.server</code>，然后访问 localhost:8000。</li>
+                <li><strong>Node.js:</strong> 在文件夹运行 <code>npx serve .</code></li>
+            </ul>
+        </div>
+        <p style="font-size: 0.8rem; opacity: 0.5;">或者直接在现在的 AI 预览窗口点击右上角“安装应用”图标。</p>
+      </div>
+    </div>
+
+    <div id="root"></div>
+
+    <!-- Script to check protocol -->
+    <script>
+      if (window.location.protocol === 'file:') {
+        document.getElementById('file-protocol-warning').style.display = 'flex';
+        // Stop execution of further scripts if possible, though module scripts usually fail silently or with console errors
+        throw new Error("Execution stopped: file:// protocol not supported for ES Modules.");
+      }
+    </script>
+
+    <!-- SVG Filters for future liquid distortion enhancements -->
+    <svg style="position: absolute; width: 0; height: 0;">
+      <defs>
+        <filter id="liquid-blur">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur" />
+          <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" result="goo" />
+        </filter>
+      </defs>
+    </svg>
+    <script type="module" src="./index.tsx"></script>
+  </body>
+</html>

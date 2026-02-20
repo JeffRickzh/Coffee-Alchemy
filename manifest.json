@@ -1,0 +1,22 @@
+{
+  "name": "咖啡炼金术 (Coffee Alchemy)",
+  "short_name": "CoffeeAlchemy",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#19120F",
+  "theme_color": "#19120F",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://img.icons8.com/dusk/64/000000/coffee-bean.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "https://img.icons8.com/dusk/512/000000/coffee-bean.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
